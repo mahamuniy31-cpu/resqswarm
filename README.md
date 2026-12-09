@@ -41,3 +41,25 @@ ResQSwarm is a full-stack emergency operations command platform combining multi-
    npm run build
    npm test
    ```
+
+## Deploy to Google Cloud Run (Single Unified URL)
+
+ResQSwarm includes a multi-stage `Dockerfile` that builds both the React frontend and Express backend into one Cloud Run container listening on `$PORT` (`8080`).
+
+### Option 1: Google Cloud Shell (Fastest — No local Docker/gcloud needed)
+Open https://shell.cloud.google.com and run:
+```bash
+git clone https://github.com/mahamuniy31-cpu/resqswarm.git
+cd resqswarm
+gcloud run deploy resqswarm \
+  --source . \
+  --region asia-south1 \
+  --allow-unauthenticated
+```
+*(Optional: add `--set-env-vars GEMINI_API_KEY=...,OPENWEATHER_API_KEY=...,SUPABASE_URL=...,SUPABASE_ANON_KEY=...,SUPABASE_SERVICE_ROLE_KEY=...`)*
+
+### Option 2: Google Cloud Console (Continuous GitHub Deploy)
+1. Open **Cloud Run** → **Create Service** → **Continuously deploy from a repository**.
+2. Connect GitHub repository `mahamuniy31-cpu/resqswarm` (branch `^main$`).
+3. Set Build Type to **Dockerfile** (`/Dockerfile`), port `8080`, and **Allow unauthenticated invocations**.
+4. Click **Create** — Cloud Run outputs your live `https://resqswarm-xxxx.a.run.app` URL.
