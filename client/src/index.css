@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #070B14;
+    color: #E2E8F0;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #070B14;
+}
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Dark Leaflet overrides (tints OpenStreetMap street tiles into dark command-centre theme) */
+.leaflet-container {
+  background: #0B1120 !important;
+  font-family: 'Inter', system-ui, sans-serif !important;
+}
+.leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(92%) saturate(85%);
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #0F172A !important;
+  color: #E2E8F0 !important;
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55) !important;
+}
+.leaflet-popup-close-button {
+  color: #94A3B8 !important;
+}
